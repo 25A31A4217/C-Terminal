@@ -1,0 +1,88 @@
+/*
+=========================================
+ Simple C Terminal Application
+ GitHub Project: mini-terminal-c
+=========================================
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_INPUT 100
+
+void show_help() {
+    printf("\nAvailable Commands:\n");
+    printf(" help   - Show commands\n");
+    printf(" clear  - Clear screen\n");
+    printf(" echo   - Print text\n");
+    printf(" about  - About project\n");
+    printf(" exit   - Exit terminal\n\n");
+}
+
+void about_project() {
+    printf("\nMini Terminal in C\n");
+    printf("A simple command-line terminal project built using C.\n");
+    printf("Features basic command handling and terminal interaction.\n\n");
+}
+
+int main() {
+    char input[MAX_INPUT];
+
+    printf("=====================================\n");
+    printf("      MINI TERMINAL IN C\n");
+    printf("=====================================\n");
+    printf("Type 'help' to see commands.\n\n");
+
+    while (1) {
+        printf("terminal> ");
+
+        fgets(input, MAX_INPUT, stdin);
+
+        // Remove newline character
+        input[strcspn(input, "\n")] = 0;
+
+        // Command: help
+        if (strcmp(input, "help") == 0) {
+            show_help();
+        }
+
+        // Command: clear
+        else if (strcmp(input, "clear") == 0) {
+#ifdef _WIN32
+            system("cls");
+#else
+            system("clear");
+#endif
+        }
+
+        // Command: about
+        else if (strcmp(input, "about") == 0) {
+            about_project();
+        }
+
+        // Command: exit
+        else if (strcmp(input, "exit") == 0) {
+            printf("Exiting terminal...\n");
+            break;
+        }
+
+        // Command: echo
+        else if (strncmp(input, "echo ", 5) == 0) {
+            printf("%s\n", input + 5);
+        }
+
+        // Empty input
+        else if (strlen(input) == 0) {
+            continue;
+        }
+
+        // Unknown command
+        else {
+            printf("Unknown command: %s\n", input);
+            printf("Type 'help' for available commands.\n");
+        }
+    }
+
+    return 0;
+}
